@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mesdeqa.github.io/2027/schema/comunidad.schema.json",
+  "title": "Comunidad",
+  "description": "Fichero _data/comunidades/<id>.yml (contrato C1).",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "comun.schema.json#/$defs/perfil"
+    }
+  ],
+  "properties": {
+    "imagen": {
+      "type": "string",
+      "pattern": "^/files/comunidades/[a-z0-9]+(-[a-z0-9]+)*\\.(webp|avif|jpg|jpeg|png|svg)$",
+      "formato": "/files/comunidades/<id>.webp|avif|jpg|png|svg"
+    }
+  }
+}

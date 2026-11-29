@@ -19,11 +19,14 @@ Fuente de la web del [Mes de QA](https://mesdeqa.github.io) 2027.
 |---|---|
 | `_config.ts` | Configuración de Lume: carga TOP |
 | `_data.yml` | Datos globales: metas, estado del evento, footer |
+| `_data/etiquetas.yml` | Lista cerrada de etiquetas temáticas de las sesiones |
+| `schema/` | JSON Schema de los ficheros de datos (sesión, persona, comunidad, etiquetas) |
+| `lib/` | Código de la edición: validación de datos (no forma parte de la web) |
 | `block_pages/index.yml` | Contenido de la portada (bloques de TOP) |
 | `styles/theme.css` | Colores y fuentes propios (sobrescribe el de TOP) |
 | `files/` | Imágenes |
 | `humans.vto` | Genera `/humans.txt` |
-| `tests/fixtures/` | Datos de ediciones anteriores para los tests |
+| `tests/` | Tests (`deno task test`); `fixtures/` con datos de ediciones anteriores |
 | `.github/labels.yml` | Labels del flujo de PR (alta, revisión, validado…) |
 | `tools/` | Scripts de mantenimiento (no forman parte de la web) |
 
