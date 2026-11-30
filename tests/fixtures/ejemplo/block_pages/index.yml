@@ -1,0 +1,6 @@
+blocks:
+  - type: hero
+    title: Mes de QA
+  - type: calendar
+    id: agenda
+    title: Agenda

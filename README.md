@@ -30,6 +30,15 @@ Fuente de la web del [Mes de QA](https://mesdeqa.github.io) 2027.
 | `.github/labels.yml` | Labels del flujo de PR (alta, revisión, validado…) |
 | `tools/` | Scripts de mantenimiento (no forman parte de la web) |
 
+## Comandos
+
+| Comando | Qué hace |
+|---|---|
+| `deno task validate` | Comprueba los datos de `_data/`: esquema, ids, referencias, fechas y zonas, imágenes, markdown sin HTML. Sale con error si algo falla (`--json` para CI) |
+| `deno task test` | Tests |
+| `deno task build` | Genera la web en `_site/` |
+| `deno task serve` | Web en local con recarga |
+
 ## Cómo entran los cambios
 
 `main` está protegida: no admite push directo, ni force push, ni borrado. **Todo cambio entra por
