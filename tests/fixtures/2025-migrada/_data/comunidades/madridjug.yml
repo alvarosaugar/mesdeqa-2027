@@ -1,0 +1,11 @@
+id: madridjug
+visible: true
+nombre: MadridJUG
+bio: >-
+  Tanto si eres nuev@ en este mundillo que rodea a la Máquina Virtual Java, como si estás curtido en
+  las mil batallas del bytecode, has encontrado el sitio perfecto para aprender, enseñar y conocer
+  gente interesante.
+imagen: /files/comunidades/madridjug.webp
+enlaces:
+  - tipo: web
+    url: 'https://madridjug.es/'

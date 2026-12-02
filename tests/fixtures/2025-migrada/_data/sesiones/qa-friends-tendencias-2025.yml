@@ -1,0 +1,20 @@
+id: qa-friends-tendencias-2025
+visible: true
+inicio: '2025-06-26T19:00'
+zona: Europe/Madrid
+titulo: QA & Friends - Tendencias de QA en 2025
+descripcion: >
+  En esta sesión el equipo de la comunidad de QAMakers hablará sobre las últimas tendencias de QA a
+  lo largo de 2025 y como nos ha cambiado la vida temas como la IA
+modalidad: remoto
+idioma: es
+etiquetas:
+  - ia
+  - estrategia
+enlaces:
+  - tipo: registro
+    url: 'https://www.qamakers.com/p/qa-friends-capitulo-6-hablando-de-qa.html'
+ponentes:
+  - qamakers-team
+comunidades:
+  - qamakers

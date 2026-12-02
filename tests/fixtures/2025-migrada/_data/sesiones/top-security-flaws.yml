@@ -1,0 +1,52 @@
+id: top-security-flaws
+visible: true
+inicio: '2025-06-10T19:00'
+zona: Europe/Madrid
+titulo: Top Security Flaws Hiding in Your Code Right Now – and How to Fix Them
+descripcion: >
+  Security vulnerabilities aren’t just hypothetical—they’re real, from the MongoDB attack to the
+  Log4Shell disaster, and they’re hiding in your code right now. In this session, we’ll explore the
+  most common and dangerous flaws: SQL Injection, Deserialization Injection, and Logging Injection.
+
+
+  We’ll explain how these vulnerabilities work, why they’re so risky, and how to fix them through
+  examples.
+
+
+  You'll leave with practical tips for safeguarding your applications, including best practices for
+  SQL query parameterization, secure deserialization techniques, the importance of sanitizing logs,
+  and how to use tooling to prevent these flaws more easily.
+
+
+  Audience Takeaways:
+
+
+  Deep understanding of SQL Injection, Deserialization Injection, and Logging Injection.
+
+  Practical code examples and fixes to secure your applications.
+
+  Insights into real-world case studies of major security breaches.
+
+  Tooling that will help us to commit safe code.
+modalidad: presencial
+idioma: es
+lugar:
+  nombre: Por confirmar
+  ciudad: Madrid
+  pais: ES
+etiquetas:
+  - seguridad
+enlaces:
+  - tipo: meetup
+    url: >-
+      https://www.meetup.com/es-ES/madridjug/events/308115167/?eventOrigin=home_page_upcoming_events%24all
+    texto: Meetup MadridJUG
+  - tipo: meetup
+    url: >-
+      https://www.meetup.com/es-ES/madrid-gug/events/308115158/?eventOrigin=home_page_upcoming_events%24all
+    texto: Meetup MadridGUG
+ponentes:
+  - jonathan-vila
+comunidades:
+  - madridjug
+  - madridgug

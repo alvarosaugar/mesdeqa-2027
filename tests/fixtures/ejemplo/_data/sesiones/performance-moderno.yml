@@ -1,0 +1,20 @@
+id: performance-moderno
+visible: true
+inicio: 2027-06-10T19:00
+zona: Europe/Madrid
+duracion: 90
+titulo: Performance moderno
+descripcion: |
+  Una charla sobre **performance** web.
+modalidad: presencial
+idioma: es
+lugar:
+  nombre: Campus Tecnológico
+  ciudad: Madrid
+  pais: ES
+etiquetas: [performance]
+enlaces:
+  - tipo: registro
+    url: https://www.meetup.com/madrid-qa/events/1
+ponentes: [ana-garcia]
+comunidades: [madrid-qa]

@@ -1,0 +1,16 @@
+id: qamakers-team
+visible: true
+nombre: QAMakers Team
+bio: |-
+  El equipo está formado por:
+  - David Fernandez Fernandez
+  - Abel Meriño Ibarra
+  - Albert Oliva Roura
+  - Miguel Alonso Navarro
+  - Victor Gomez Adan
+imagen: /files/personas/qamakers-team.png
+enlaces:
+  - tipo: web
+    url: 'https://www.qamakers.com'
+  - tipo: web
+    url: 'https://www.qamakers.academy'

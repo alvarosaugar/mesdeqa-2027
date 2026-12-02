@@ -1,0 +1,15 @@
+id: jordi-puig-bou
+visible: true
+nombre: Jordi Puig Bou
+bio: >-
+  Ingeniero de Telecomunicaciones y QA por accidente, con más de 10 años mejorando la calidad del
+  software en entornos complejos. Actualmente en Telefónica, validando plataformas críticas y
+  afinando procesos de entrega continua. Me apasiona la automatización, el diseño de pruebas con
+  enfoque humano y compartir aprendizajes sobre cómo hacer testing que realmente aporte valor.
+  Interesado en la arquitectura de test y en evolucionar frameworks de automatización que nos hagan
+  la vida más fácil… y nos dejen tiempo para innovar en metodologías para hacer un testing más
+  eficiente.
+imagen: /files/personas/jordi-puig-bou.jpeg
+enlaces:
+  - tipo: linkedin
+    url: 'https://es.linkedin.com/in/jordi-puig-bou-02806233'

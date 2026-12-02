@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mesdeqa.github.io/2027/schema/persona.schema.json",
+  "title": "Persona",
+  "description": "Fichero _data/personas/<id>.yml (contrato C1).",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "comun.schema.json#/$defs/perfil"
+    }
+  ],
+  "properties": {
+    "imagen": {
+      "type": "string",
+      "pattern": "^/files/personas/[a-z0-9]+(-[a-z0-9]+)*\\.(webp|avif|jpg|jpeg|png)$",
+      "formato": "/files/personas/<id>.webp|avif|jpg|png"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema/etiquetas.schema.json
+#
+# Lista cerrada de etiquetas temáticas de las sesiones (contrato C1).
+# Una sesión solo puede usar ids de esta lista. Modalidad, idioma y ciudad NO van aquí:
+# son campos propios de la sesión. Para añadir una etiqueta: PR con la entrada nueva.
+- id: automatizacion
+  nombre: Automatización
+- id: performance
+  nombre: Performance
+- id: accesibilidad
+  nombre: Accesibilidad
+- id: seguridad
+  nombre: Seguridad
+- id: ia
+  nombre: IA
+- id: api
+  nombre: APIs
+- id: mobile
+  nombre: Mobile
+- id: exploratorio
+  nombre: Testing exploratorio
+- id: estrategia
+  nombre: Estrategia y procesos
+- id: carrera
+  nombre: Carrera profesional

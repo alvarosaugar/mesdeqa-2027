@@ -1,0 +1,10 @@
+id: mot-barcelona
+visible: true
+nombre: Ministry of Testing - Barcelona
+bio: >-
+  Una meetup pensada para que la comunidad de testers de Barcelona compartan experiencias, hagan
+  networking de manera presencial y se diviertan!
+imagen: /files/comunidades/mot-barcelona.png
+enlaces:
+  - tipo: meetup
+    url: 'https://www.meetup.com/es-ES/mot-barcelona/'

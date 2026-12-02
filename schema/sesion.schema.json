@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mesdeqa.github.io/2027/schema/sesion.schema.json",
+  "title": "Sesión",
+  "description": "Fichero _data/sesiones/<id>.yml (contrato C1).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "visible",
+    "inicio",
+    "zona",
+    "titulo",
+    "descripcion",
+    "modalidad",
+    "idioma",
+    "ponentes"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "comun.schema.json#/$defs/id"
+    },
+    "visible": {
+      "description": "Mostrar u ocultar la sesión en la web. Independiente de aprobarla.",
+      "type": "boolean"
+    },
+    "inicio": {
+      "description": "Fecha y hora locales del lugar de la sesión, sin zona ni segundos: 2027-06-10T19:00. Que la fecha exista lo comprueba validate.",
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):[0-5]\\d$",
+      "formato": "AAAA-MM-DDTHH:MM, p. ej. 2027-06-10T19:00"
+    },
+    "zona": {
+      "description": "Zona horaria IANA (Europe/Madrid). En remotas, la de quien organiza. Que exista lo comprueba validate.",
+      "type": "string",
+      "pattern": "^(UTC|[A-Z][A-Za-z_]+(/[A-Za-z0-9_+-]+)+)$",
+      "formato": "zona IANA, p. ej. Europe/Madrid"
+    },
+    "duracion": {
+      "description": "Duración aproximada en minutos.",
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 600
+    },
+    "titulo": {
+      "$ref": "comun.schema.json#/$defs/texto"
+    },
+    "subtitulo": {
+      "$ref": "comun.schema.json#/$defs/texto"
+    },
+    "descripcion": {
+      "$ref": "comun.schema.json#/$defs/markdown"
+    },
+    "modalidad": {
+      "enum": [
+        "presencial",
+        "remoto",
+        "hibrido"
+      ]
+    },
+    "idioma": {
+      "description": "Código de idioma BCP 47: es, en, pt-BR…",
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$",
+      "formato": "código de idioma, p. ej. es, en, pt-BR"
+    },
+    "lugar": {
+      "description": "Dónde se hace. Obligatorio si es presencial o híbrida.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nombre",
+        "ciudad",
+        "pais"
+      ],
+      "properties": {
+        "nombre": {
+          "$ref": "comun.schema.json#/$defs/texto"
+        },
+        "ciudad": {
+          "$ref": "comun.schema.json#/$defs/texto"
+        },
+        "pais": {
+          "description": "Código de país ISO 3166-1 alfa-2: ES, MX…",
+          "type": "string",
+          "pattern": "^[A-Z]{2}$",
+          "formato": "código de país de 2 letras, p. ej. ES"
+        },
+        "direccion": {
+          "$ref": "comun.schema.json#/$defs/texto"
+        },
+        "url": {
+          "$ref": "comun.schema.json#/$defs/urlHttps"
+        }
+      }
+    },
+    "etiquetas": {
+      "description": "Ids de _data/etiquetas.yml (lo comprueba validate).",
+      "type": "array",
+      "items": {
+        "$ref": "comun.schema.json#/$defs/id"
+      },
+      "uniqueItems": true,
+      "maxItems": 5
+    },
+    "enlaces": {
+      "type": "array",
+      "items": {
+        "$ref": "comun.schema.json#/$defs/enlace"
+      },
+      "maxItems": 10
+    },
+    "media": {
+      "description": "Se añade después de celebrarse: grabación, post, podcast…",
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tipo",
+          "url"
+        ],
+        "properties": {
+          "tipo": {
+            "enum": [
+              "video",
+              "blog",
+              "podcast",
+              "otro"
+            ]
+          },
+          "url": {
+            "$ref": "comun.schema.json#/$defs/urlHttps"
+          },
+          "titulo": {
+            "$ref": "comun.schema.json#/$defs/texto"
+          }
+        }
+      }
+    },
+    "material": {
+      "description": "Se añade después de celebrarse: slides, fotos, capturas. Con url o con fichero en /files/material/, no ambos.",
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tipo"
+        ],
+        "properties": {
+          "tipo": {
+            "enum": [
+              "slides",
+              "foto",
+              "captura"
+            ]
+          },
+          "url": {
+            "$ref": "comun.schema.json#/$defs/urlHttps"
+          },
+          "fichero": {
+            "type": "string",
+            "pattern": "^/files/material/[a-z0-9]+(-[a-z0-9]+)*/[a-z0-9._-]+\\.(pdf|webp|avif|jpg|jpeg|png)$",
+            "formato": "/files/material/<id-sesion>/<fichero>.pdf|webp|jpg|png…"
+          },
+          "titulo": {
+            "$ref": "comun.schema.json#/$defs/texto"
+          }
+        },
+        "oneOf": [
+          {
+            "required": [
+              "url"
+            ]
+          },
+          {
+            "required": [
+              "fichero"
+            ]
+          }
+        ]
+      }
+    },
+    "ponentes": {
+      "description": "Ids de _data/personas/. Al menos uno.",
+      "type": "array",
+      "items": {
+        "$ref": "comun.schema.json#/$defs/id"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "comunidades": {
+      "description": "Ids de _data/comunidades/. Vacío o ausente = a título personal.",
+      "type": "array",
+      "items": {
+        "$ref": "comun.schema.json#/$defs/id"
+      },
+      "uniqueItems": true
+    }
+  },
+  "if": {
+    "properties": {
+      "modalidad": {
+        "enum": [
+          "presencial",
+          "hibrido"
+        ]
+      }
+    },
+    "required": [
+      "modalidad"
+    ]
+  },
+  "then": {
+    "required": [
+      "lugar"
+    ]
+  }
+}

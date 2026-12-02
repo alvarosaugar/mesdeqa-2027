@@ -1,0 +1,16 @@
+id: mauro-gioberti
+visible: true
+nombre: Mauro Gioberti
+bio: Software Engineer | Devs Mentor
+imagen: /files/personas/mauro-gioberti.jpg
+enlaces:
+  - tipo: github
+    url: 'https://github.com/maurogioberti'
+  - tipo: linkedin
+    url: 'https://linkedin.com/in/maurogioberti'
+  - tipo: web
+    url: 'https://maurogioberti.com/'
+  - tipo: x
+    url: 'https://x.com/maurogioberti'
+  - tipo: youtube
+    url: 'https://www.youtube.com/@maurogioberti'

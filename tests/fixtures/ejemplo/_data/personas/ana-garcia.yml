@@ -1,0 +1,9 @@
+id: ana-garcia
+visible: true
+nombre: Ana García
+rol: QA Lead
+bio: Lleva 10 años probando cosas.
+imagen: /files/personas/ana-garcia.png
+enlaces:
+  - tipo: linkedin
+    url: https://www.linkedin.com/in/ana-garcia

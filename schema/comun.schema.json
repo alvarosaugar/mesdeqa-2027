@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mesdeqa.github.io/2027/schema/comun.schema.json",
+  "title": "Definiciones comunes",
+  "description": "Piezas compartidas por sesiones, personas y comunidades (contrato C1).",
+  "$defs": {
+    "id": {
+      "description": "Identificador en kebab-case. Debe coincidir con el nombre del fichero (lo comprueba validate).",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "formato": "kebab-case: minúsculas, números y guiones, p. ej. ana-garcia",
+      "maxLength": 80
+    },
+    "urlHttps": {
+      "type": "string",
+      "pattern": "^https://[^\\s/?#]+\\.[^\\s]*$",
+      "formato": "URL que empiece por https://",
+      "maxLength": 500
+    },
+    "texto": {
+      "description": "Texto corto de una línea.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[^\\n]*$",
+      "formato": "una sola línea"
+    },
+    "markdown": {
+      "description": "Texto en markdown. El HTML crudo no se pinta (lo filtra el generador).",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 5000
+    },
+    "enlace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tipo",
+        "url"
+      ],
+      "properties": {
+        "tipo": {
+          "description": "Tipo de enlace. El generador elige el icono a partir del tipo.",
+          "enum": [
+            "registro",
+            "meetup",
+            "streaming",
+            "web",
+            "linkedin",
+            "x",
+            "github",
+            "youtube",
+            "mastodon",
+            "bluesky",
+            "email",
+            "otro"
+          ]
+        },
+        "url": {
+          "type": "string"
+        },
+        "texto": {
+          "$ref": "#/$defs/texto"
+        }
+      },
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "email"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "pattern": "^mailto:[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+            "formato": "mailto:nombre@dominio.org",
+            "maxLength": 254
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "url": {
+            "$ref": "#/$defs/urlHttps"
+          }
+        }
+      }
+    },
+    "perfil": {
+      "description": "Persona o comunidad: comparten los mismos campos.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "visible",
+        "nombre",
+        "bio",
+        "imagen"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "visible": {
+          "description": "Solo se muestra si es true y además tiene al menos una sesión visible.",
+          "type": "boolean"
+        },
+        "nombre": {
+          "$ref": "#/$defs/texto"
+        },
+        "empresa": {
+          "$ref": "#/$defs/texto"
+        },
+        "rol": {
+          "$ref": "#/$defs/texto"
+        },
+        "bio": {
+          "$ref": "#/$defs/markdown"
+        },
+        "imagen": {
+          "description": "Ruta de la imagen dentro de /files/ (personas/ o comunidades/, según el tipo).",
+          "type": "string"
+        },
+        "enlaces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/enlace"
+          },
+          "maxItems": 10
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+id: breakup-story
+visible: true
+inicio: '2025-06-17T18:00'
+zona: Europe/Madrid
+titulo: How a Breakup Story Reduced Our Test Pipeline Time
+descripcion: >
+  Every great breakup story comes with drama, tough decisions… and sometimes, an unexpected
+  breakthrough.
+
+
+  Ours began when we realized our test suite was taking almost an hour to run—and we were still
+  pretending everything was fine. It was clear: we had to make a decision.
+
+
+  In this talk, I'll walk you through how breaking up with our old test runner improved our testing
+  pipeline performance. We'll dive into the migration, the technical wins, and the lessons we
+  learned along the way. If your test suite feels more like a bottleneck than a safety net, this
+  story might inspire your next move.
+modalidad: presencial
+idioma: es
+lugar:
+  nombre: Por confirmar
+  ciudad: Barcelona
+  pais: ES
+etiquetas:
+  - automatizacion
+enlaces:
+  - tipo: meetup
+    url: >-
+      https://www.meetup.com/mot-barcelona/events/308225855/?utm_medium=referral&utm_campaign=share-btn_savedevents_share_modal&utm_source=link
+    texto: Meetup Ministry of Testing Barcelona
+ponentes:
+  - luis-thur
+comunidades:
+  - mot-barcelona

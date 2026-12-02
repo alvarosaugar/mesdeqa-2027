@@ -1,0 +1,17 @@
+id: mot-valencia
+visible: true
+nombre: Ministry of Testing - Valencia
+bio: >
+  Ministry of Testing Valencia es nuestro local chapter en Valencia.
+
+
+  Somos un grupo de entusiastas probadores de software, de los que dicen: «¡Hay que probar antes de
+  una release!» y «¡Redeu!», cuando algo no funciona como se esperaba.
+
+
+  Nuestros encuentros tienen como objetivo reunir a personas para hablar y aprender sobre una buena
+  y auténtica práctica de pruebas.
+imagen: /files/comunidades/mot-valencia.webp
+enlaces:
+  - tipo: web
+    url: 'https://www.ministryoftesting.com'
