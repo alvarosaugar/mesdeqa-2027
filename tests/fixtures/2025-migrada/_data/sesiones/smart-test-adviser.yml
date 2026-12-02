@@ -1,0 +1,35 @@
+id: smart-test-adviser
+visible: true
+inicio: '2025-06-19T18:30'
+zona: Europe/Madrid
+titulo: 'Smart Test Adviser: Tu copiloto de IA para decidir qué testear'
+descripcion: >
+  ¿Alguna vez te preguntaste si estás invirtiendo tiempo y recursos en los tests correctos? En esta
+  charla te presentamos Smart Test Adviser, una herramienta desarrollada por el equipo de QA de
+  Telefónica Innovación Digital que utiliza algoritmos propios de inteligencia artificial para
+  ayudarte a priorizar qué pruebas ejecutar en función de los cambios introducidos en el código.
+
+
+  Verás cómo esta solución analiza el contexto, el historial y el impacto potencial de cada
+  modificación para recomendar los tests más relevantes, optimizando esfuerzos, reduciendo
+  redundancias y mejorando la calidad del software. Hablaremos del problema que resuelve, su
+  arquitectura general, casos de uso reales y los aprendizajes del proceso de desarrollo.
+
+
+  Una charla pensada para quienes quieren llevar el testing al siguiente nivel con ayuda de la IA.
+modalidad: presencial
+idioma: es
+lugar:
+  nombre: Por confirmar
+  ciudad: Valencia
+  pais: ES
+etiquetas:
+  - ia
+enlaces:
+  - tipo: meetup
+    url: 'https://www.meetup.com/mot-valencia/events/307604746/?eventOrigin=group_upcoming_events'
+    texto: Meetup Ministry of Testing - Valencia
+ponentes:
+  - jordi-puig-bou
+comunidades:
+  - mot-valencia

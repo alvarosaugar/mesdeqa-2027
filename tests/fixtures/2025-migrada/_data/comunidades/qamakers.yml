@@ -1,0 +1,31 @@
+id: qamakers
+visible: true
+nombre: QAMakers
+bio: >
+  QA con voz propia. Comunidad real, tips útiles y un Bootcamp que forma testers con actitud.
+
+
+  QAMakers no nació para encajar. Nació para romper el molde del QA tradicional.
+
+  Creemos en la Cultura Maker: crear sin permiso, aprender sin miedo, compartir sin filtros y
+  participar sin jerarquías.
+
+  Aquí no venimos a seguir procesos, venimos a reinventarlos.
+
+
+  Formamos testers que piensan, desafían y hacen que las cosas funcionen de verdad.
+
+  Si buscas teoría, hay mil sitios.
+
+  Si buscas acción, aquí tienes el Bootcamp:
+
+  www.qamakers.academy
+
+
+  Esto no es solo QA. Es una forma de estar en el mundo. Bienvenid@.
+imagen: /files/comunidades/qamakers.png
+enlaces:
+  - tipo: web
+    url: 'https://www.qamakers.com'
+  - tipo: web
+    url: 'https://www.qamakers.academy'

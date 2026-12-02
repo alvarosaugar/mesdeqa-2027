@@ -1,0 +1,19 @@
+id: performance-moderno
+visible: true
+inicio: '2025-06-01T19:00'
+zona: Europe/Madrid
+titulo: Performance Moderno
+descripcion: >
+  Tenemos a Leandro AKA Señor Performo trayendo del equipo de WebPerf BCN, una descripcion de por
+  que Performance testing no es lo mismo que Load testing y de como afrontar el performance moderno.
+modalidad: remoto
+idioma: es
+etiquetas:
+  - performance
+media:
+  - tipo: video
+    url: 'https://youtu.be/COU7aE3Juuk?si=bS7NkMH1CqApag7V'
+ponentes:
+  - leandro-melendez
+comunidades:
+  - webperf-barcelona

@@ -1,0 +1,94 @@
+menu:
+  - text: Agenda
+    url: '#agenda'
+    highlight: false
+  - text: Ponentes
+    url: '#ponentes'
+    highlight: false
+  - text: Organizan
+    url: '#organizan'
+    highlight: true
+  - text: Contacto
+    url: '#contacto'
+    highlight: false
+blocks:
+  - type: hero
+    title: Mes de QA 4
+    intro: Cuarta edición
+    text: >-
+      La web se irá actualizando según auncie cada organizador sus sesiones. También pueden aparecer
+      más sesiones durante el mes, por lo que no pierdas de vista la web.
+  - type: text
+    title: Mes de QA
+    theme: is-light width-box box-border
+    columns: false
+    text: >
+
+      Es una iniciativa donde se anima a que, durante un mismo mes, distintas comunidades puedan
+      organizar y promocionar charlas y encuentros sobre esa temática, y dotar de un punto para la
+      promoción cruzada de esas charlas y comunidades.
+
+
+      ¿Más información? ¿Ediciones anteriores y más? Accede a la [web del Mes de
+      QA](https://mesdeqa.github.io/).
+  - type: calendar
+    title: Calendar
+    description: |2-
+       Hay sesiones en varios países, por lo que se recomienda revisar la hora en tu huso horario. **Las sesiones tienen la hora del lugar en el que se hacen.** 
+
+       Se pueden usar páginas para comprobar la hora como por ejemplo [ésta](https://www.zeitverschiebung.net/es/).
+    id: agenda
+    datos: sesiones
+  - type: separator
+    width: is-default
+  - type: speakers
+    title: Ponentes
+    description: Todas las personas que darán alguna sesión.
+    datos: personas
+    id: ponentes
+  - type: separator
+    width: is-default
+  - type: speakers
+    title: Organizan
+    description: Listado de quiénes organizan las sesiones
+    datos: comunidades
+    id: organizan
+  - type: separator
+    width: is-default
+  - type: faq
+    title: FAQ
+    theme: is-light width-box box-fill
+    questions:
+      - question: Objetivo que tiene Mes de QA
+        answer: >-
+          Dar visibilidad a QA y establecer relaciones entre ponentes y comunidades que tratan el
+          tema.
+      - question: De quién son las sesiones
+        answer: >-
+          Las sesiones son de las comunidades o la persona que la dé, por lo que son ellas las que
+          deciden y gestionan (podemos ayudar si se necesita).
+      - question: Requisitos para participar
+        answer: >-
+          Sólo se piden dos requitos:
+
+          1. La temática de la sesión debe ser QA;
+
+          2. Se anuncia la iniciativa y comparte la web al comienzo de la sesión para dar visiblidad
+          al resto de participantes
+  - type: contact
+    title: Contacto
+    id: contacto
+    theme: is-light width-box box-fill
+    items:
+      - title: 'Mail '
+        links:
+          - url: 'mailto:mesdeqa@gmail.com'
+            icon: envelope
+            text: mesdeqa@gmail.com
+          - {}
+metas:
+  image: /files/1708797478688.jpeg
+  title: Mes de QA - Cuarta edición
+  description: Cuarta edición del Mes de QA
+url: /
+title: Mes de QA

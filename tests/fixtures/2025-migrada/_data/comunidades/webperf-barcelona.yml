@@ -1,0 +1,18 @@
+id: webperf-barcelona
+visible: true
+nombre: WebPerf Barcelona
+bio: >+
+  Help build a faster Internet! 
+
+
+  Meet with fellow developers, sysadmins, and anyone interested in Web Performance Optimization, to
+  share ideas, make connections, and of course, have a drink and tapas.
+
+
+  On topics ranging from server performance, code optimization, profiling, monitoring, Front-End/UX
+  design, tips&tricks, and improving conversion rates.
+
+imagen: /files/comunidades/webperf-barcelona.avif
+enlaces:
+  - tipo: meetup
+    url: 'https://www.meetup.com/barcelona-web-performance/'
