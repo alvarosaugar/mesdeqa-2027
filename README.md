@@ -41,7 +41,8 @@ Fuente de la web del [Mes de QA](https://mesdeqa.github.io) 2027.
 |---|---|
 | `deno task validate` | Comprueba los datos de `_data/`: esquema, ids, referencias, fechas y zonas, imágenes, markdown sin HTML. Sale con error si algo falla (`--json` para CI) |
 | `deno task generate` | Muestra en YAML los bloques que el build va a pintar (`--json`: el manifiesto `sesiones.json`) |
-| `deno task test` | Tests |
+| `deno task test` | Tests (rápidos, solo lectura) |
+| `deno task test:build` | Test de integración: construye la web con un fixture y revisa `_site` (ejecuta `deno` y escribe en una carpeta temporal) |
 | `deno task build` | Genera la web en `_site/` |
 | `deno task serve` | Web en local con recarga |
 
