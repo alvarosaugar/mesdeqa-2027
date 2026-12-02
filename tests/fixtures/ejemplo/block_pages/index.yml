@@ -2,5 +2,14 @@ blocks:
   - type: hero
     title: Mes de QA
   - type: calendar
+    datos: sesiones
     id: agenda
     title: Agenda
+  - type: speakers
+    datos: personas
+    id: ponentes
+    title: Ponentes
+  - type: speakers
+    datos: comunidades
+    id: organizan
+    title: Organizan

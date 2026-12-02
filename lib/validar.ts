@@ -11,6 +11,8 @@
  */
 import { type Tipo, validarEsquema } from "./esquema.ts";
 import type { Conjunto, Fichero, Problema } from "./datos.ts";
+import type { Etiqueta, Perfil, Sesion } from "./tipos.ts";
+import { trozosMarkdown } from "./texto.ts";
 
 export interface Informe {
   /** Impiden el merge y el despliegue. */
@@ -20,33 +22,6 @@ export interface Informe {
 }
 
 export type LeerFichero = (rutaWeb: string) => Uint8Array | null;
-
-// Tipos mínimos de lo que ya ha pasado el esquema.
-interface Enlace {
-  tipo: string;
-  url: string;
-}
-interface Sesion {
-  id: string;
-  visible: boolean;
-  inicio: string;
-  zona: string;
-  descripcion: string;
-  etiquetas?: string[];
-  material?: { fichero?: string }[];
-  ponentes: string[];
-  comunidades?: string[];
-}
-interface Perfil {
-  id: string;
-  visible: boolean;
-  bio: string;
-  imagen: string;
-  enlaces?: Enlace[];
-}
-interface Etiqueta {
-  id: string;
-}
 
 /** Límites de tamaño: las imágenes de 2025 pesan como mucho 365 KB. */
 export const MAX_IMAGEN = 1024 * 1024;
@@ -309,10 +284,10 @@ export function revisarFecha(
 export function revisarMarkdown(texto: string): string[] {
   const problemas: string[] = [];
   // El código (```…``` y `…`) puede mostrar HTML como texto: no cuenta.
-  const sinCodigo = texto.replace(/```[\s\S]*?```/g, "").replace(
-    /`[^`\n]*`/g,
-    "",
-  );
+  const sinCodigo = trozosMarkdown(texto)
+    .filter((t) => !t.codigo)
+    .map((t) => t.texto)
+    .join(" ");
 
   // Etiquetas HTML, comentarios y declaraciones; no `a < b` ni autoenlaces `<esquema:…>`
   // (esos los revisa la comprobación de enlaces de abajo).

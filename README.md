@@ -12,6 +12,10 @@ Fuente de la web del [Mes de QA](https://mesdeqa.github.io) 2027.
   La versión de TOP se fija en la entrada `top/` de `deno.json`, siempre con un tag o un SHA,
   nunca una rama.
 - El repo guarda la **fuente**; el HTML (`_site/`) no se commitea.
+- **Los datos van en ficheros sueltos** (`_data/`) y el build monta con ellos los bloques de TOP
+  (`lib/plugin.ts`): solo lo visible, ordenado por fecha. No hay un `index.yml` generado que se
+  pueda quedar desfasado o chocar entre PR. Si los datos no validan, el build falla y no se publica
+  nada. Además publica `/sesiones.json`, la lista de sesiones visibles.
 
 ## Estructura
 
@@ -21,8 +25,9 @@ Fuente de la web del [Mes de QA](https://mesdeqa.github.io) 2027.
 | `_data.yml` | Datos globales: metas, estado del evento, footer |
 | `_data/etiquetas.yml` | Lista cerrada de etiquetas temáticas de las sesiones |
 | `schema/` | JSON Schema de los ficheros de datos (sesión, persona, comunidad, etiquetas) |
-| `lib/` | Código de la edición: validación de datos (no forma parte de la web) |
-| `block_pages/index.yml` | Contenido de la portada (bloques de TOP) |
+| `lib/` | Código de la edición: validación, generador de bloques y plugin de Lume (no forma parte de la web) |
+| `block_pages/index.yml` | Página base: bloques fijos (hero, FAQ, contacto…) y marcas `datos:` donde el build pone agenda, ponentes y comunidades |
+| `_data/sesiones/`, `_data/personas/`, `_data/comunidades/` | Un YAML por sesión, persona y comunidad (esquema en `schema/`) |
 | `styles/theme.css` | Colores y fuentes propios (sobrescribe el de TOP) |
 | `files/` | Imágenes |
 | `humans.vto` | Genera `/humans.txt` |
@@ -35,6 +40,7 @@ Fuente de la web del [Mes de QA](https://mesdeqa.github.io) 2027.
 | Comando | Qué hace |
 |---|---|
 | `deno task validate` | Comprueba los datos de `_data/`: esquema, ids, referencias, fechas y zonas, imágenes, markdown sin HTML. Sale con error si algo falla (`--json` para CI) |
+| `deno task generate` | Muestra en YAML los bloques que el build va a pintar (`--json`: el manifiesto `sesiones.json`) |
 | `deno task test` | Tests |
 | `deno task build` | Genera la web en `_site/` |
 | `deno task serve` | Web en local con recarga |

@@ -16,7 +16,8 @@
     "cms": "deno task lume cms",
     "labels": "deno run --allow-read=.github --allow-run=gh tools/labels.ts",
     "test": "deno test --allow-read=.",
-    "validate": "deno run --allow-read=. tools/validate.ts"
+    "validate": "deno run --allow-read=. tools/validate.ts",
+    "generate": "deno run --allow-read=. tools/generate.ts"
   },
   "compilerOptions": {
     "types": [

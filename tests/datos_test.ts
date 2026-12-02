@@ -17,7 +17,7 @@ Deno.test("carga la edición de ejemplo y es válida", async () => {
   ]);
   assertEquals(conjunto.personas.map((p) => p.nombre), ["ana-garcia"]);
   assertEquals(conjunto.comunidades.map((c) => c.nombre), ["madrid-qa"]);
-  assertEquals(conjunto.idsBloques, ["agenda"]);
+  assertEquals(conjunto.idsBloques, ["agenda", "ponentes", "organizan"]);
   // YAML sin comillas: la fecha llega como texto.
   assertEquals(
     (conjunto.sesiones[1].datos as { inicio: unknown }).inicio,
