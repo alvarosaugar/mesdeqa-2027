@@ -24,7 +24,7 @@ Fuente de la web del [Mes de QA](https://mesdeqa.github.io) 2027.
 | `_config.ts` | Configuración de Lume: carga TOP |
 | `_data.yml` | Datos globales: metas, estado del evento, footer |
 | `_data/etiquetas.yml` | Lista cerrada de etiquetas temáticas de las sesiones |
-| `schema/` | JSON Schema de los ficheros de datos (sesión, persona, comunidad, etiquetas) |
+| `schema/` | JSON Schema de los ficheros de datos (sesión, persona, comunidad, etiquetas) y de la solicitud de alta que producen los formularios (`solicitud.schema.json`) |
 | `lib/` | Código de la edición: validación, generador de bloques y plugin de Lume (no forma parte de la web) |
 | `block_pages/index.yml` | Página base: bloques fijos (hero, FAQ, contacto…) y marcas `datos:` donde el build pone agenda, ponentes y comunidades |
 | `_data/sesiones/`, `_data/personas/`, `_data/comunidades/` | Un YAML por sesión, persona y comunidad (esquema en `schema/`) |

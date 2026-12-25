@@ -20,6 +20,12 @@
 - id: exploratorio
   nombre: Testing exploratorio
 - id: estrategia
-  nombre: Estrategia y procesos
+  nombre: Estrategia de testing
 - id: carrera
   nombre: Carrera profesional
+- id: liderazgo
+  nombre: Liderazgo y equipos
+- id: devops
+  nombre: DevOps y CI/CD
+- id: iniciacion
+  nombre: Iniciación
