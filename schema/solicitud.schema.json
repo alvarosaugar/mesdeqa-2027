@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mesdeqa.github.io/2027/schema/solicitud.schema.json",
+  "title": "Solicitud de alta",
+  "description": "Formato único al que cada canal de entrada (Issue Form, formulario externo, alta manual) traduce un envío (contrato C5). El conversor la valida, descarta `privado`, genera ids, descarga imágenes y escribe los ficheros de C1. Los campos reutilizan las definiciones de C1 para que formulario y validate digan lo mismo.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sesion", "ponentes"],
+  "properties": {
+    "sesion": {
+      "description": "Campos de C1 que da quien envía. Sin id ni visible (los pone el conversor), sin ponentes ni comunidades (van aparte) y sin media ni material (se añaden tras celebrarse).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "inicio",
+        "zona",
+        "titulo",
+        "descripcion",
+        "modalidad",
+        "idioma"
+      ],
+      "properties": {
+        "inicio": { "$ref": "sesion.schema.json#/properties/inicio" },
+        "zona": { "$ref": "sesion.schema.json#/properties/zona" },
+        "duracion": { "$ref": "sesion.schema.json#/properties/duracion" },
+        "titulo": { "$ref": "sesion.schema.json#/properties/titulo" },
+        "subtitulo": { "$ref": "sesion.schema.json#/properties/subtitulo" },
+        "descripcion": { "$ref": "sesion.schema.json#/properties/descripcion" },
+        "modalidad": { "$ref": "sesion.schema.json#/properties/modalidad" },
+        "idioma": { "$ref": "sesion.schema.json#/properties/idioma" },
+        "lugar": { "$ref": "sesion.schema.json#/properties/lugar" },
+        "etiquetas": { "$ref": "sesion.schema.json#/properties/etiquetas" },
+        "enlaces": { "$ref": "sesion.schema.json#/properties/enlaces" }
+      },
+      "if": {
+        "properties": { "modalidad": { "enum": ["presencial", "hibrido"] } },
+        "required": ["modalidad"]
+      },
+      "then": { "required": ["lugar"] }
+    },
+    "ponentes": {
+      "description": "Una o más personas. Sin máximo (mesas redondas); el tope lo pone cada formulario.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/perfil" }
+    },
+    "comunidad": {
+      "description": "Comunidad que organiza. Ausente = a título personal.",
+      "$ref": "#/$defs/perfil"
+    },
+    "etiquetas_sugeridas": {
+      "description": "Temas que no están en _data/etiquetas.yml. Van al cuerpo del PR, no a los datos.",
+      "type": "array",
+      "items": { "$ref": "comun.schema.json#/$defs/texto" },
+      "maxItems": 5
+    },
+    "comentarios": {
+      "description": "Texto libre para la organización (p. ej. más ponentes de los que caben en el formulario). Va al cuerpo del PR, no a los datos.",
+      "$ref": "comun.schema.json#/$defs/markdown"
+    },
+    "privado": {
+      "description": "Datos que NUNCA entran en el repo: el conversor los descarta antes de escribir ficheros o abrir el PR.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["email"],
+      "properties": {
+        "email": {
+          "type": "string",
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "formato": "email, p. ej. nombre@dominio.org",
+          "maxLength": 254
+        }
+      }
+    }
+  },
+  "$defs": {
+    "perfil": {
+      "description": "Persona o comunidad: nueva (con todos sus datos) o existente (ya dada de alta en esta edición).",
+      "type": "object",
+      "required": ["tipo"],
+      "properties": {
+        "tipo": { "enum": ["nueva", "existente"] }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "tipo": { "const": "existente" } },
+            "required": ["tipo"]
+          },
+          "then": { "$ref": "#/$defs/existente" }
+        },
+        {
+          "if": {
+            "properties": { "tipo": { "const": "nueva" } },
+            "required": ["tipo"]
+          },
+          "then": { "$ref": "#/$defs/nueva" }
+        }
+      ]
+    },
+    "existente": {
+      "description": "Referencia a una persona o comunidad ya dada de alta. El conversor usa el id si viene; si no, la busca por nombre y, si duda, lo dice en el PR.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tipo", "nombre"],
+      "properties": {
+        "tipo": { "const": "existente" },
+        "id": { "$ref": "comun.schema.json#/$defs/id" },
+        "nombre": { "$ref": "comun.schema.json#/$defs/texto" }
+      }
+    },
+    "nueva": {
+      "description": "Perfil de C1 sin id ni visible, con la imagen como URL (el conversor la descarga a /files/).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tipo", "nombre", "bio", "imagen"],
+      "properties": {
+        "tipo": { "const": "nueva" },
+        "nombre": {
+          "$ref": "comun.schema.json#/$defs/perfil/properties/nombre"
+        },
+        "empresa": {
+          "$ref": "comun.schema.json#/$defs/perfil/properties/empresa"
+        },
+        "rol": { "$ref": "comun.schema.json#/$defs/perfil/properties/rol" },
+        "bio": { "$ref": "comun.schema.json#/$defs/perfil/properties/bio" },
+        "imagen": {
+          "description": "URL de la imagen. El conversor comprueba tipo y tamaño al descargarla.",
+          "$ref": "comun.schema.json#/$defs/urlHttps"
+        },
+        "enlaces": {
+          "$ref": "comun.schema.json#/$defs/perfil/properties/enlaces"
+        }
+      }
+    }
+  }
+}

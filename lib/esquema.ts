@@ -13,6 +13,7 @@ import sesion from "../schema/sesion.schema.json" with { type: "json" };
 import persona from "../schema/persona.schema.json" with { type: "json" };
 import comunidad from "../schema/comunidad.schema.json" with { type: "json" };
 import etiquetas from "../schema/etiquetas.schema.json" with { type: "json" };
+import solicitud from "../schema/solicitud.schema.json" with { type: "json" };
 
 // ajv-i18n declara `export default` en sus tipos pero el JS es CommonJS
 // (`module.exports = fn`): importado como espacio de nombres, la función está en `.default`.
@@ -20,7 +21,12 @@ const localizar = ajvI18nEs.default as unknown as (
   errores: ErrorObject[],
 ) => void;
 
-export type Tipo = "sesion" | "persona" | "comunidad" | "etiquetas";
+export type Tipo =
+  | "sesion"
+  | "persona"
+  | "comunidad"
+  | "etiquetas"
+  | "solicitud";
 
 export interface ErrorEsquema {
   /** Dónde está el error dentro del fichero, p. ej. `enlaces[0].url`. */
@@ -51,6 +57,8 @@ const validadores = {
   persona: ajv.compile(persona),
   comunidad: ajv.compile(comunidad),
   etiquetas: ajv.compile(etiquetas),
+  // Después de sesion: la solicitud (C5) reutiliza sus campos con `$ref`.
+  solicitud: ajv.compile(solicitud),
 };
 
 export function validarEsquema(tipo: Tipo, datos: unknown): ErrorEsquema[] {
