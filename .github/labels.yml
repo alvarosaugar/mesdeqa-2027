@@ -1,4 +1,4 @@
-# Labels del flujo de PR (contrato C7 del plan).
+# Labels del flujo de PR (contrato C7 del plan) y de las issues de alta.
 # Fuente de verdad: para crearlas o actualizarlas en un repo → deno task labels <owner/repo>
 # Colores entre comillas: sin ellas YAML lee 5319e7 como número (5319×10⁷).
 # Las etiquetas de las SESIONES (modalidad, tema…) son otra cosa: van en etiquetas.yml (C1).
@@ -24,3 +24,11 @@
 - name: modificacion
   color: "5319e7"
   description: Cambia datos existentes (visible, grabación, material, correcciones)
+
+# Issues de alta (canal B, Issue Form)
+- name: solicitud
+  color: "c5def5"
+  description: Issue de alta o cambio; la pone el formulario y no autoriza a procesarla
+- name: aprobar-alta
+  color: "0e8a16"
+  description: Álvaro autoriza procesar la issue de alguien sin permiso en el repo

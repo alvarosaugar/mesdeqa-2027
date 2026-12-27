@@ -1,0 +1,392 @@
+# GENERADO por `deno task issue-form` a partir de lib/formulario.ts y
+# _data/etiquetas.yml. No editar a mano: los cambios se pierden al regenerar.
+name: Alta de sesión
+description: Da de alta una sesión del Mes de QA (abre un PR para revisión).
+title: '[Alta] '
+labels:
+  - solicitud
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Alta de una sesión del Mes de QA. **Una sesión por issue.**
+
+
+        ⚠️ **Esta issue es pública.** No pongas emails, teléfonos ni nada que no deba publicarse.
+
+
+        Al enviarla se abre un PR con la sesión **oculta**: no sale en la web hasta que la
+        organización lo revisa y se marca como visible.
+  - type: markdown
+    attributes:
+      value: '## Sesión'
+  - type: input
+    id: titulo
+    attributes:
+      label: Título
+    validations:
+      required: true
+  - type: input
+    id: subtitulo
+    attributes:
+      label: Subtítulo
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: Descripción
+      description: 'Admite **negrita**, listas y enlaces https. Sin HTML.'
+    validations:
+      required: true
+  - type: input
+    id: fecha
+    attributes:
+      label: Fecha
+      description: AAAA-MM-DD o DD/MM/AAAA.
+      placeholder: '2027-06-10'
+    validations:
+      required: true
+  - type: input
+    id: hora
+    attributes:
+      label: Hora de inicio
+      description: 'Hora local del lugar de la sesión (si es online, la de quien organiza), en formato 24 h.'
+      placeholder: '19:00'
+    validations:
+      required: true
+  - type: dropdown
+    id: zona
+    attributes:
+      label: Zona horaria
+      description: 'La del lugar de la sesión (si es online, la de quien organiza).'
+      options:
+        - España peninsular y Baleares
+        - Canarias
+        - Portugal
+        - México (centro)
+        - Colombia
+        - Perú
+        - Ecuador
+        - Chile
+        - Argentina
+        - Uruguay
+        - Otra (indícala en el campo siguiente)
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: zona-otra
+    attributes:
+      label: Otra zona horaria
+      description: 'Solo si elegiste «Otra». Zona IANA, p. ej. America/Caracas.'
+  - type: input
+    id: duracion
+    attributes:
+      label: Duración (minutos)
+      placeholder: '60'
+  - type: dropdown
+    id: modalidad
+    attributes:
+      label: Modalidad
+      options:
+        - Online
+        - Presencial
+        - Presencial y online
+    validations:
+      required: true
+  - type: dropdown
+    id: idioma
+    attributes:
+      label: Idioma
+      options:
+        - Español
+        - Inglés
+        - Portugués
+        - Catalán
+        - Euskera
+        - Gallego
+      default: 0
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |-
+        ## Lugar
+
+        Solo si es presencial, o presencial y online.
+  - type: input
+    id: lugar-nombre
+    attributes:
+      label: Lugar · Nombre
+      placeholder: Campus Madrid
+  - type: input
+    id: lugar-ciudad
+    attributes:
+      label: Lugar · Ciudad
+  - type: dropdown
+    id: lugar-pais
+    attributes:
+      label: Lugar · País
+      options:
+        - España
+        - Portugal
+        - México
+        - Colombia
+        - Perú
+        - Ecuador
+        - Chile
+        - Argentina
+        - Uruguay
+        - Otra (indícala en el campo siguiente)
+  - type: input
+    id: lugar-pais-otro
+    attributes:
+      label: Lugar · Otro país
+      description: 'Solo si elegiste «Otra». Código de 2 letras, p. ej. VE.'
+  - type: input
+    id: lugar-direccion
+    attributes:
+      label: Lugar · Dirección
+  - type: input
+    id: lugar-url
+    attributes:
+      label: Lugar · Web o mapa
+      placeholder: 'https://…'
+  - type: markdown
+    attributes:
+      value: '## Enlaces de la sesión'
+  - type: input
+    id: enlace-registro
+    attributes:
+      label: Enlace de registro
+      placeholder: 'https://…'
+  - type: input
+    id: enlace-meetup
+    attributes:
+      label: Enlace del evento en Meetup
+      placeholder: 'https://www.meetup.com/…'
+  - type: input
+    id: enlace-streaming
+    attributes:
+      label: Enlace de la emisión
+      placeholder: 'https://www.youtube.com/…'
+  - type: markdown
+    attributes:
+      value: '## Temas'
+  - type: checkboxes
+    id: temas
+    attributes:
+      label: Temas
+      description: Hasta 5.
+      options:
+        - label: Automatización
+        - label: Performance
+        - label: Accesibilidad
+        - label: Seguridad
+        - label: IA
+        - label: APIs
+        - label: Mobile
+        - label: Testing exploratorio
+        - label: Estrategia de testing
+        - label: Carrera profesional
+        - label: Liderazgo y equipos
+        - label: DevOps y CI/CD
+        - label: Iniciación
+  - type: input
+    id: temas-otros
+    attributes:
+      label: Otros temas
+      description: 'Si falta alguno, escríbelo (separados por comas): la organización decide si se añade.'
+  - type: markdown
+    attributes:
+      value: |-
+        ## Ponente 1
+
+        Si ya dio otra sesión este año, basta con el nombre: se reutilizan sus datos.
+  - type: input
+    id: ponente-1-nombre
+    attributes:
+      label: Ponente 1 · Nombre
+      description: Nombre y apellidos.
+    validations:
+      required: true
+  - type: input
+    id: ponente-1-empresa
+    attributes:
+      label: Ponente 1 · Empresa
+  - type: input
+    id: ponente-1-rol
+    attributes:
+      label: Ponente 1 · Puesto
+      description: 'Su puesto (p. ej. QA Lead), no el título de la charla.'
+  - type: textarea
+    id: ponente-1-bio
+    attributes:
+      label: Ponente 1 · Bio
+      description: 'Admite **negrita**, listas y enlaces https. Sin HTML.'
+  - type: textarea
+    id: ponente-1-imagen
+    attributes:
+      label: Ponente 1 · Foto
+      description: 'Cuadrada. Arrastra aquí la imagen (jpg, png o webp; máx. 1 MB) o pega su URL https://.'
+  - type: textarea
+    id: ponente-1-enlaces
+    attributes:
+      label: Ponente 1 · Enlaces
+      description: >-
+        Uno por línea, empezando por https://. El tipo (LinkedIn, GitHub, X, Bluesky, Mastodon,
+        YouTube, Meetup, web) se deduce de la dirección.
+      placeholder: 'https://www.linkedin.com/in/…'
+  - type: markdown
+    attributes:
+      value: |-
+        ## Ponente 2
+
+        Si ya dio otra sesión este año, basta con el nombre: se reutilizan sus datos.
+  - type: input
+    id: ponente-2-nombre
+    attributes:
+      label: Ponente 2 · Nombre
+      description: Nombre y apellidos.
+  - type: input
+    id: ponente-2-empresa
+    attributes:
+      label: Ponente 2 · Empresa
+  - type: input
+    id: ponente-2-rol
+    attributes:
+      label: Ponente 2 · Puesto
+      description: 'Su puesto (p. ej. QA Lead), no el título de la charla.'
+  - type: textarea
+    id: ponente-2-bio
+    attributes:
+      label: Ponente 2 · Bio
+      description: 'Admite **negrita**, listas y enlaces https. Sin HTML.'
+  - type: textarea
+    id: ponente-2-imagen
+    attributes:
+      label: Ponente 2 · Foto
+      description: 'Cuadrada. Arrastra aquí la imagen (jpg, png o webp; máx. 1 MB) o pega su URL https://.'
+  - type: textarea
+    id: ponente-2-enlaces
+    attributes:
+      label: Ponente 2 · Enlaces
+      description: >-
+        Uno por línea, empezando por https://. El tipo (LinkedIn, GitHub, X, Bluesky, Mastodon,
+        YouTube, Meetup, web) se deduce de la dirección.
+      placeholder: 'https://www.linkedin.com/in/…'
+  - type: markdown
+    attributes:
+      value: |-
+        ## Ponente 3
+
+        Si ya dio otra sesión este año, basta con el nombre: se reutilizan sus datos.
+  - type: input
+    id: ponente-3-nombre
+    attributes:
+      label: Ponente 3 · Nombre
+      description: Nombre y apellidos.
+  - type: input
+    id: ponente-3-empresa
+    attributes:
+      label: Ponente 3 · Empresa
+  - type: input
+    id: ponente-3-rol
+    attributes:
+      label: Ponente 3 · Puesto
+      description: 'Su puesto (p. ej. QA Lead), no el título de la charla.'
+  - type: textarea
+    id: ponente-3-bio
+    attributes:
+      label: Ponente 3 · Bio
+      description: 'Admite **negrita**, listas y enlaces https. Sin HTML.'
+  - type: textarea
+    id: ponente-3-imagen
+    attributes:
+      label: Ponente 3 · Foto
+      description: 'Cuadrada. Arrastra aquí la imagen (jpg, png o webp; máx. 1 MB) o pega su URL https://.'
+  - type: textarea
+    id: ponente-3-enlaces
+    attributes:
+      label: Ponente 3 · Enlaces
+      description: >-
+        Uno por línea, empezando por https://. El tipo (LinkedIn, GitHub, X, Bluesky, Mastodon,
+        YouTube, Meetup, web) se deduce de la dirección.
+      placeholder: 'https://www.linkedin.com/in/…'
+  - type: markdown
+    attributes:
+      value: |-
+        ## Ponente 4
+
+        Si ya dio otra sesión este año, basta con el nombre: se reutilizan sus datos.
+  - type: input
+    id: ponente-4-nombre
+    attributes:
+      label: Ponente 4 · Nombre
+      description: Nombre y apellidos.
+  - type: input
+    id: ponente-4-empresa
+    attributes:
+      label: Ponente 4 · Empresa
+  - type: input
+    id: ponente-4-rol
+    attributes:
+      label: Ponente 4 · Puesto
+      description: 'Su puesto (p. ej. QA Lead), no el título de la charla.'
+  - type: textarea
+    id: ponente-4-bio
+    attributes:
+      label: Ponente 4 · Bio
+      description: 'Admite **negrita**, listas y enlaces https. Sin HTML.'
+  - type: textarea
+    id: ponente-4-imagen
+    attributes:
+      label: Ponente 4 · Foto
+      description: 'Cuadrada. Arrastra aquí la imagen (jpg, png o webp; máx. 1 MB) o pega su URL https://.'
+  - type: textarea
+    id: ponente-4-enlaces
+    attributes:
+      label: Ponente 4 · Enlaces
+      description: >-
+        Uno por línea, empezando por https://. El tipo (LinkedIn, GitHub, X, Bluesky, Mastodon,
+        YouTube, Meetup, web) se deduce de la dirección.
+      placeholder: 'https://www.linkedin.com/in/…'
+  - type: markdown
+    attributes:
+      value: >-
+        ## Comunidad
+
+
+        Déjalo vacío si la sesión es **a título personal**. Si la comunidad ya envió otra sesión
+        este año, basta con el nombre.
+  - type: input
+    id: comunidad-nombre
+    attributes:
+      label: Comunidad · Nombre
+  - type: textarea
+    id: comunidad-bio
+    attributes:
+      label: Comunidad · Descripción
+      description: 'Admite **negrita**, listas y enlaces https. Sin HTML.'
+  - type: textarea
+    id: comunidad-imagen
+    attributes:
+      label: Comunidad · Logo
+      description: 'Arrastra aquí la imagen (jpg, png webp o svg; máx. 1 MB) o pega su URL https://.'
+  - type: textarea
+    id: comunidad-enlaces
+    attributes:
+      label: Comunidad · Enlaces
+      description: >-
+        Uno por línea, empezando por https://. El tipo (LinkedIn, GitHub, X, Bluesky, Mastodon,
+        YouTube, Meetup, web) se deduce de la dirección.
+      placeholder: 'https://www.linkedin.com/in/…'
+  - type: markdown
+    attributes:
+      value: '## Algo más'
+  - type: textarea
+    id: comentarios
+    attributes:
+      label: Comentarios
+      description: >-
+        Para la organización; no se publica en la web. Si sois más de 4 ponentes, indica aquí el
+        resto.

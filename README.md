@@ -32,8 +32,10 @@ Fuente de la web del [Mes de QA](https://mesdeqa.github.io) 2027.
 | `files/` | Imágenes |
 | `humans.vto` | Genera `/humans.txt` |
 | `tests/` | Tests (`deno task test`); `fixtures/` con datos de ediciones anteriores |
-| `.github/labels.yml` | Labels del flujo de PR (alta, revisión, validado…) |
+| `.github/labels.yml` | Labels del flujo de PR (alta, revisión, validado…) y de las issues de alta |
+| `.github/ISSUE_TEMPLATE/alta.yml` | Issue Form de alta. **Generado** (`deno task issue-form`) desde `lib/formulario.ts` y `_data/etiquetas.yml`: no editar a mano |
 | `tools/` | Scripts de mantenimiento (no forman parte de la web) |
+| `docs/organizacion.md` | Guía de la organización: tareas paso a paso (alta, etiquetas, formulario…) |
 
 ## Comandos
 
@@ -43,6 +45,7 @@ Fuente de la web del [Mes de QA](https://mesdeqa.github.io) 2027.
 | `deno task generate` | Muestra en YAML los bloques que el build va a pintar (`--json`: el manifiesto `sesiones.json`) |
 | `deno task test` | Tests (rápidos, solo lectura) |
 | `deno task test:build` | Test de integración: construye la web con un fixture y revisa `_site` (ejecuta `deno` y escribe en una carpeta temporal) |
+| `deno task issue-form` | Regenera el Issue Form de alta; hay que lanzarlo al cambiar `_data/etiquetas.yml` o el formulario (`--check` solo comprueba; también lo hace `deno task test`) |
 | `deno task build` | Genera la web en `_site/` |
 | `deno task serve` | Web en local con recarga |
 

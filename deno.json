@@ -14,6 +14,7 @@
     "build": "deno task lume",
     "serve": "deno task lume -s",
     "cms": "deno task lume cms",
+    "issue-form": "deno run --allow-read=. --allow-write=.github/ISSUE_TEMPLATE tools/issue-form.ts",
     "labels": "deno run --allow-read=.github --allow-run=gh tools/labels.ts",
     "test": "deno test --allow-read=.",
     "test:build": "deno test --allow-read --allow-write --allow-run=deno tests/build_test.ts",
@@ -37,7 +38,8 @@
   },
   "fmt": {
     "exclude": [
-      "tests/fixtures/"
+      "tests/fixtures/",
+      ".github/ISSUE_TEMPLATE/alta.yml"
     ]
   }
 }
